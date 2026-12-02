@@ -108,6 +108,7 @@ from .types.message_formats import CanisterHumidity
 from .types.message_formats import CanisterTemperature
 from .types.message_formats import CartesianManipulatorInput
 from .types.message_formats import ClientInfo
+from .types.message_formats import CompassEmi
 from .types.message_formats import ConnectedClient
 from .types.message_formats import ConnectionDuration
 from .types.message_formats import ControlForce
@@ -425,6 +426,7 @@ from .types.telemetry import CameraPanTiltZoomTel
 from .types.telemetry import CanisterBottomHumidityTel
 from .types.telemetry import CanisterBottomTemperatureTel
 from .types.telemetry import ColorCorrectionTel
+from .types.telemetry import CompassEmiTel
 from .types.telemetry import ConnectedClientsTel
 from .types.telemetry import ControlForceTel
 from .types.telemetry import ControllerHealthTel
@@ -567,6 +569,8 @@ __all__ = (
 'ClearSotTargetCtrl',
 'ClientInfo',
 'ColorCorrectionTel',
+'CompassEmi',
+'CompassEmiTel',
 'ConnectClientRep',
 'ConnectClientReq',
 'ConnectedClient',

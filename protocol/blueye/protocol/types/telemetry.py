@@ -85,6 +85,7 @@ __protobuf__ = proto.module(
         'CalibratedImuTel',
         'Imu1Tel',
         'Imu2Tel',
+        'CompassEmiTel',
         'ImuHpTel',
         'CalibratedImuHpTel',
         'MedusaSpectrometerDataTel',
@@ -1053,6 +1054,22 @@ class Imu2Tel(proto.Message):
         proto.MESSAGE,
         number=1,
         message=message_formats.Imu,
+    )
+
+
+class CompassEmiTel(proto.Message):
+    r"""Compass EMI compensation on an X3 Ultra: the rail currents
+    and the offset subtracted from each compass.
+
+    Attributes:
+        compass_emi (blueye.protocol.types.CompassEmi):
+            Compass EMI compensation.
+    """
+
+    compass_emi: message_formats.CompassEmi = proto.Field(
+        proto.MESSAGE,
+        number=1,
+        message=message_formats.CompassEmi,
     )
 
 

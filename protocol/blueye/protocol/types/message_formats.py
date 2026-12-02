@@ -152,6 +152,7 @@ __protobuf__ = proto.module(
         'GuestPortCurrent',
         'Vector3',
         'Imu',
+        'CompassEmi',
         'MedusaSpectrometerData',
         'MultibeamPing',
         'MultibeamConfig',
@@ -6710,6 +6711,108 @@ class Imu(proto.Message):
     temperature: float = proto.Field(
         proto.FLOAT,
         number=4,
+    )
+
+
+class CompassEmi(proto.Message):
+    r"""Compass EMI compensation on an X3 Ultra.
+
+    The board's own currents shift both magnetometers. The observer
+    subtracts an offset predicted from the Jetson module's rail
+    currents, the tilt and the compass temperature, relative to the
+    conditions of the compass calibration. Imu1Tel and Imu2Tel stay
+    raw: raw minus correction is the field the observer uses.
+
+    Attributes:
+        state (blueye.protocol.types.CompassEmi.State):
+            State of the compensation.
+        rail_currents (blueye.protocol.types.CompassEmi.RailCurrents):
+            Rail currents; absent when they cannot be
+            read.
+        imu1_correction (blueye.protocol.types.Vector3):
+            Subtracted from IMU 1's raw magnetometer
+            (μT); absent unless active.
+        imu2_correction (blueye.protocol.types.Vector3):
+            Subtracted from IMU 2's raw magnetometer
+            (μT); absent unless active.
+        tilt_moving (bool):
+            The compass counts as uncertain while the
+            camera tilt moves.
+    """
+    class State(proto.Enum):
+        r"""State of the compensation.
+
+        Attributes:
+            STATE_UNSPECIFIED (0):
+                Unspecified.
+            STATE_NO_MODEL (1):
+                No model installed: the rail currents are
+                reported, nothing is subtracted.
+            STATE_NO_REFERENCE (2):
+                A model, but no reference yet: calibrate the
+                compass to start correcting.
+            STATE_ACTIVE (3):
+                Correcting.
+        """
+        STATE_UNSPECIFIED = 0
+        """Unspecified."""
+        STATE_NO_MODEL = 1
+        """No model installed: the rail currents are reported, nothing
+        is subtracted."""
+        STATE_NO_REFERENCE = 2
+        """A model, but no reference yet: calibrate the compass to start
+        correcting."""
+        STATE_ACTIVE = 3
+        """Correcting."""
+
+    class RailCurrents(proto.Message):
+        r"""Current on the Jetson module's INA3221 rails.
+
+        Attributes:
+            vdd_in (float):
+                Total input current, VDD_IN (A).
+            cpu_gpu_cv (float):
+                CPU, GPU and CV current, VDD_CPU_GPU_CV (A).
+            soc (float):
+                SoC current, VDD_SOC (A).
+        """
+
+        vdd_in: float = proto.Field(
+            proto.FLOAT,
+            number=1,
+        )
+        cpu_gpu_cv: float = proto.Field(
+            proto.FLOAT,
+            number=2,
+        )
+        soc: float = proto.Field(
+            proto.FLOAT,
+            number=3,
+        )
+
+    state: State = proto.Field(
+        proto.ENUM,
+        number=1,
+        enum=State,
+    )
+    rail_currents: RailCurrents = proto.Field(
+        proto.MESSAGE,
+        number=2,
+        message=RailCurrents,
+    )
+    imu1_correction: 'Vector3' = proto.Field(
+        proto.MESSAGE,
+        number=3,
+        message='Vector3',
+    )
+    imu2_correction: 'Vector3' = proto.Field(
+        proto.MESSAGE,
+        number=4,
+        message='Vector3',
+    )
+    tilt_moving: bool = proto.Field(
+        proto.BOOL,
+        number=5,
     )
 
 
